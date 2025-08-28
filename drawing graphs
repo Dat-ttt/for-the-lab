@@ -1,0 +1,47 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+plt.rcParams["font.family"] = "Arial"  # Font arial
+
+# 1. Dữ liệu:
+# Dữ liệu mẫu cho Strain (%) và Stress (GPa)
+strain = np.array([0, 2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5])
+stress = np.array([0, 5, 10.5, 15.5, 20.5, 25, 28, 30.5, 32, 33, 33.5, 33.7])
+
+# 2. Tạo hình và trục (figure and axes):
+# fig: đối tượng của hình (toàn bộ cửa sổ đồ thị)
+# ax: đối tượng của trục (khu vực vẽ đồ thị)
+fig, ax = plt.subplots(figsize=(8, 6))
+
+# 3. Vẽ dữ liệu:
+# 'marker': kiểu của điểm đánh dấu
+# 'linestyle': kiểu của đường kẻ nối
+# 'color': màu của đường và điểm
+# 'label': nhãn cho chú thích (legend)
+ax.plot(strain, stress,
+        marker='s', linestyle='-', color='#1f77b4',
+        label='xx')
+
+# Đảm bảo điểm (0,0) nằm ở góc dưới bên trái
+ax.set_xlim(left=0)
+ax.set_ylim(bottom=0)
+
+# 4. Tùy chỉnh đồ thị:
+# Đặt nhãn cho trục x và trục y
+ax.set_xlabel('Strain (%)', fontsize=12)
+ax.set_ylabel('Stress GPa', fontsize=12)
+
+# Đặt tiêu đề cho đồ thị (tùy chọn)
+ax.set_title('Stress-Strain Curve', fontsize=14)
+
+# Thêm lưới (grid) để dễ đọc giá trị
+ax.grid(True, linestyle='--', alpha=0.6)
+
+# Thêm chú thích (legend)
+ax.legend(loc='upper left', fontsize=10)
+
+# 5. Lưu đồ thị (tùy chọn):
+# plt.savefig('stress_strain_curve.png', dpi=300, bbox_inches='tight')
+
+# 6. Hiển thị đồ thị:
+plt.show()
